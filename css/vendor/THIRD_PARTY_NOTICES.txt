@@ -1,0 +1,9 @@
+AnZhiYu icon font
+Author: 安知鱼
+Package: anzhiyu-theme-static@1.1.9
+License: ISC (as declared in the upstream package.json)
+Original CSS: https://cdn.jsdelivr.net/npm/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css
+Original font: https://cdn.jsdelivr.net/npm/anzhiyu-theme-static@1.1.9/icon/font_2508400_fpn9ui60u6q.woff2
+Changes: font URL points to a local WOFF2 file; added font-display: block
+and an alias for the theme console's legacy box-archiv class name.
+All upstream icon class names and glyph mappings are preserved.

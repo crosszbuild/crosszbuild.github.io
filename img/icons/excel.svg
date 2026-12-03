@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+  <title id="title">Excel</title>
+  <rect width="96" height="96" rx="22" fill="#38956D"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="37" y="23" width="37" height="50" rx="5"/><path d="M52 24v48M38 39h35M38 55h35" stroke-width="3"/><rect x="18" y="34" width="35" height="33" rx="5" fill="#287757" stroke="none"/><path d="M28 43l15 15m0-15L28 58" stroke-width="4"/></g>
+</svg>

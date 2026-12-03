@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+  <title id="title">小宇宙</title>
+  <rect width="96" height="96" rx="22" fill="#5574CE"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="22" fill="#A7D8F5" stroke="none"/><ellipse cx="48" cy="48" rx="35" ry="11" transform="rotate(-30 48 48)" stroke-width="5"/><circle cx="70" cy="24" r="5" fill="#F5D783" stroke="none"/></g>
+</svg>
