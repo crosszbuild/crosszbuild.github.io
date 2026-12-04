@@ -643,30 +643,97 @@ const anzhiyu = {
     if (!config[configKey]) return defaultValue;
     return config[configKey];
   },
+  // Keep every music control in sync with actual playback, including autoplay.
+  musicUpdateState: function (playing) {
+    const music = document.getElementById("nav-music");
+    if (!music) return;
+    anzhiyu_musicPlaying = playing;
+    music.classList.toggle("playing", playing);
+    if (!playing) music.classList.remove("stretch");
+    const menu = document.getElementById("menu-music-toggle");
+    if (menu) menu.innerHTML = playing
+      ? '<i class="anzhiyufont anzhiyu-icon-pause"></i><span>暂停音乐</span>'
+      : '<i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span>';
+    const tip = document.getElementById("nav-music-hoverTips");
+    if (tip) tip.textContent = playing ? "暂停音乐" : "播放音乐";
+    const consoleButton = document.getElementById("consoleMusic");
+    if (consoleButton) consoleButton.classList.toggle("on", playing);
+  },
+
+  initNavMusic: function () {
+    const music = document.getElementById("nav-music");
+    if (!music || music._musicPlayer || music._musicObserver) return;
+    const bind = () => {
+      const meting = music.querySelector("meting-js");
+      const player = meting && meting.aplayer;
+      if (!player) return;
+      if (music._musicObserver) music._musicObserver.disconnect();
+      music._musicObserver = null;
+      music._musicPlayer = player;
+      anzhiyu.musicBindEvent();
+      anzhiyu_musicFirst = true;
+
+      const stopRetry = () => {
+        document.removeEventListener("click", onInteraction, true);
+        document.removeEventListener("keydown", onInteraction, true);
+      };
+      const tryPlay = () => {
+        // The full music page has its own player and must retain control.
+        if (window.location.pathname.startsWith("/music/")) return;
+        if (!player.audio.paused) return stopRetry();
+        try {
+          const result = player.audio.play();
+          if (result && typeof result.then === "function") {
+            // A failed track may be skipped by APlayer; keep the gesture retry
+            // available until playback succeeds or the user takes control.
+            result.then(stopRetry).catch(() => {});
+          }
+        } catch (error) {
+          // A later track or user interaction may make playback possible.
+        }
+      };
+      const onInteraction = event => {
+        if (!event.isTrusted) return;
+        const target = event.target instanceof Element ? event.target : null;
+        // An explicit player action takes precedence over pending autoplay.
+        if (target && target.closest("#nav-music, #anMusic-page, #menu-music-toggle, #consoleMusic, audio, video")) {
+          stopRetry();
+          return;
+        }
+        if (event.type === "keydown" && (event.ctrlKey || event.metaKey || event.altKey ||
+          ["Shift", "Control", "Alt", "Meta", "Escape", "Tab"].includes(event.key))) return;
+        tryPlay();
+      };
+      player.on("play", () => {
+        stopRetry();
+        anzhiyu.musicUpdateState(true);
+      });
+      player.on("pause", () => anzhiyu.musicUpdateState(false));
+      player.on("destroy", stopRetry);
+      anzhiyu.musicUpdateState(!player.audio.paused);
+      if (meting.getAttribute("autoplay") === "true" && player.audio.paused) {
+        document.addEventListener("click", onInteraction, true);
+        document.addEventListener("keydown", onInteraction, true);
+        tryPlay();
+      }
+    };
+    music._musicObserver = new MutationObserver(bind);
+    music._musicObserver.observe(music, { childList: true, subtree: true });
+    bind();
+  },
+
   //切换音乐播放状态
   musicToggle: function (changePaly = true) {
+    const meting = document.querySelector("#nav-music meting-js");
+    const player = meting && meting.aplayer;
+    if (!player) return;
     if (!anzhiyu_musicFirst) {
       anzhiyu.musicBindEvent();
       anzhiyu_musicFirst = true;
     }
-    let msgPlay = '<i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span>';
-    let msgPause = '<i class="anzhiyufont anzhiyu-icon-pause"></i><span>暂停音乐</span>';
-    if (anzhiyu_musicPlaying) {
-      navMusicEl.classList.remove("playing");
-      document.getElementById("menu-music-toggle").innerHTML = msgPlay;
-      document.getElementById("nav-music-hoverTips").innerHTML = "音乐已暂停";
-      document.querySelector("#consoleMusic").classList.remove("on");
-      anzhiyu_musicPlaying = false;
-      navMusicEl.classList.remove("stretch");
-    } else {
-      navMusicEl.classList.add("playing");
-      document.getElementById("menu-music-toggle").innerHTML = msgPause;
-      document.querySelector("#consoleMusic").classList.add("on");
-      anzhiyu_musicPlaying = true;
-      navMusicEl.classList.add("stretch");
-    }
-    if (changePaly) document.querySelector("#nav-music meting-js").aplayer.toggle();
-    rm && rm.hideRightMenu();
+    if (changePaly) player.toggle();
+    anzhiyu.musicUpdateState(!player.audio.paused);
+    if (typeof rm !== "undefined" && rm) rm.hideRightMenu();
   },
   // 音乐伸缩
   musicTelescopic: function () {
@@ -1126,10 +1193,10 @@ const anzhiyu = {
 
   // 音乐绑定事件
   musicBindEvent: function () {
-    document.querySelector("#nav-music .aplayer-music").addEventListener("click", function () {
+    document.querySelector("#nav-music .aplayer-music")?.addEventListener("click", function () {
       anzhiyu.musicTelescopic();
     });
-    document.querySelector("#nav-music .aplayer-button").addEventListener("click", function () {
+    document.querySelector("#nav-music .aplayer-button")?.addEventListener("click", function () {
       anzhiyu.musicToggle(false);
     });
   },
