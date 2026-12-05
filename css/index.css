@@ -23982,7 +23982,7 @@ div#swiper_container:hover {
 .cover-wall-track {
   display: flex;
   width: max-content;
-  animation: article-cover-drift 180s linear infinite;
+  animation: article-cover-drift var(--cover-wall-duration, 180s) linear infinite;
   will-change: transform;
 }
 .cover-wall-set {
