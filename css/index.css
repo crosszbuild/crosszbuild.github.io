@@ -23976,7 +23976,7 @@ div#swiper_container:hover {
   top: 50%;
   left: -400px;
   width: calc(100% + 800px);
-  height: 296px;
+  height: 608px;
   transform: translateY(-50%) rotate(30deg);
 }
 .cover-wall-track {
@@ -23988,7 +23988,7 @@ div#swiper_container:hover {
 .cover-wall-set {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(2, 140px);
+  grid-template-rows: repeat(4, 140px);
   grid-auto-columns: 200px;
   gap: 16px;
   padding-right: 16px;
@@ -24004,6 +24004,11 @@ div#swiper_container:hover {
   background: #fff;
   box-shadow: 0 5px 16px rgba(30, 35, 60, 0.12);
   transition: box-shadow 0.2s;
+}
+/* Half-card offsets give alternating rows the same stagger as the skill icons. */
+.cover-wall-set > .post-cover-tile:nth-child(4n + 2),
+.cover-wall-set > .post-cover-tile:nth-child(4n + 4) {
+  transform: translateX(-108px);
 }
 .post-cover-tile img {
   display: block;
