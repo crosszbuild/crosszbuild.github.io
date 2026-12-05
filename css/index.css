@@ -23955,6 +23955,106 @@ div#swiper_container:hover {
   color: var(--anzhiyu-white);
 }
 
+/* Article covers move right along a clockwise diagonal, opposite the skill wall. */
+.topGroup.post-cover-group {
+  flex-shrink: 0;
+}
+.post-cover-wall {
+  position: relative;
+  width: calc(100% - 0.5rem);
+  height: 100%;
+  margin-left: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: var(--style-border);
+  border-radius: 12px;
+  background: var(--anzhiyu-card-bg);
+  box-shadow: var(--anzhiyu-shadow-border);
+}
+.cover-wall-angle {
+  position: absolute;
+  top: 50%;
+  left: -400px;
+  width: calc(100% + 800px);
+  height: 608px;
+  transform: translateY(-50%) rotate(30deg);
+}
+.cover-wall-track {
+  display: flex;
+  width: max-content;
+  animation: article-cover-drift 90s linear infinite;
+  will-change: transform;
+}
+.cover-wall-set {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, 140px);
+  grid-auto-columns: 200px;
+  gap: 16px;
+  padding-right: 16px;
+  flex-shrink: 0;
+}
+.post-cover-tile {
+  display: block;
+  position: relative;
+  width: 200px;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--anzhiyu-secondbg);
+  box-shadow: 0 5px 16px rgba(30, 35, 60, 0.12);
+  transition: box-shadow 0.2s;
+}
+.post-cover-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-cover-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 22px 12px 10px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.post-cover-tile:hover, .post-cover-tile:focus-visible {
+  outline: 3px solid var(--anzhiyu-main);
+  outline-offset: -3px;
+}
+.post-cover-wall:hover .cover-wall-track,
+.post-cover-wall:focus-within .cover-wall-track {
+  animation-play-state: paused;
+}
+.cover-wall-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--anzhiyu-secondtext);
+}
+@keyframes article-cover-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media screen and (max-width: 1200px) {
+  .topGroup.post-cover-group {
+    width: min(88vw, 600px);
+    min-width: min(88vw, 600px);
+    height: 340px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-wall-track {
+    animation: none;
+    transform: translateX(-50%);
+  }
+}
+
 #local-search .search-dialog .local-search__hit-item:before {
   content: none !important;
 }
