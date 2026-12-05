@@ -23976,19 +23976,19 @@ div#swiper_container:hover {
   top: 50%;
   left: -400px;
   width: calc(100% + 800px);
-  height: 608px;
+  height: 296px;
   transform: translateY(-50%) rotate(30deg);
 }
 .cover-wall-track {
   display: flex;
   width: max-content;
-  animation: article-cover-drift 90s linear infinite;
+  animation: article-cover-drift 180s linear infinite;
   will-change: transform;
 }
 .cover-wall-set {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(4, 140px);
+  grid-template-rows: repeat(2, 140px);
   grid-auto-columns: 200px;
   gap: 16px;
   padding-right: 16px;
@@ -24001,7 +24001,7 @@ div#swiper_container:hover {
   height: 140px;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--anzhiyu-secondbg);
+  background: #fff;
   box-shadow: 0 5px 16px rgba(30, 35, 60, 0.12);
   transition: box-shadow 0.2s;
 }
@@ -24053,6 +24053,11 @@ div#swiper_container:hover {
     animation: none;
     transform: translateX(-50%);
   }
+}
+
+.post-cover-tile.cover-unavailable .post-cover-caption {
+  background: none;
+  color: #444;
 }
 
 #local-search .search-dialog .local-search__hit-item:before {
