@@ -660,9 +660,20 @@ const anzhiyu = {
     if (consoleButton) consoleButton.classList.toggle("on", playing);
   },
 
+  navMusicOnPost: function () {
+    return typeof GLOBAL_CONFIG_SITE !== "undefined" && GLOBAL_CONFIG_SITE.isPost;
+  },
+
   initNavMusic: function () {
     const music = document.getElementById("nav-music");
-    if (!music || music._musicPlayer || music._musicObserver) return;
+    if (!music) return;
+    if (anzhiyu.navMusicOnPost()) {
+      if (music._stopMusicRetry) music._stopMusicRetry();
+      const player = music.querySelector("meting-js")?.aplayer;
+      if (player) player.pause();
+      anzhiyu.musicUpdateState(false);
+    }
+    if (music._musicPlayer || music._musicObserver) return;
     const bind = () => {
       const meting = music.querySelector("meting-js");
       const player = meting && meting.aplayer;
@@ -677,9 +688,10 @@ const anzhiyu = {
         document.removeEventListener("click", onInteraction, true);
         document.removeEventListener("keydown", onInteraction, true);
       };
+      music._stopMusicRetry = stopRetry;
       const tryPlay = () => {
         // The full music page has its own player and must retain control.
-        if (window.location.pathname.startsWith("/music/")) return;
+        if (anzhiyu.navMusicOnPost() || window.location.pathname.startsWith("/music/")) return;
         if (!player.audio.paused) return stopRetry();
         try {
           const result = player.audio.play();
@@ -705,13 +717,18 @@ const anzhiyu = {
         tryPlay();
       };
       player.on("play", () => {
+        if (anzhiyu.navMusicOnPost()) {
+          player.pause();
+          return;
+        }
         stopRetry();
         anzhiyu.musicUpdateState(true);
       });
       player.on("pause", () => anzhiyu.musicUpdateState(false));
       player.on("destroy", stopRetry);
+      if (anzhiyu.navMusicOnPost()) player.pause();
       anzhiyu.musicUpdateState(!player.audio.paused);
-      if (meting.getAttribute("autoplay") === "true" && player.audio.paused) {
+      if (!anzhiyu.navMusicOnPost() && meting.getAttribute("autoplay") === "true" && player.audio.paused) {
         document.addEventListener("click", onInteraction, true);
         document.addEventListener("keydown", onInteraction, true);
         tryPlay();
